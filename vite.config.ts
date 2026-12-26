@@ -10,6 +10,7 @@ export default defineConfig(({ ssrBuild }) => ({
     outDir: "dist",
     copyPublicDir: !ssrBuild,
     rollupOptions: {
+      ...(!ssrBuild && { input: ["index.html", "county.html"] }),
       output: ssrBuild
         ? { entryFileNames: "[name].mjs" }
         : {

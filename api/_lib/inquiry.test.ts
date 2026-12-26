@@ -35,7 +35,6 @@ test("keeps the county, parcel, source and consent", () => {
 test.each([
   [null],
   [{ ...valid, name: " " }],
-  [{ ...valid, phone: undefined }],
   [{ ...valid, email: "not an email" }],
   [{ ...valid, submissionId: "x" }],
 ])("rejects an incomplete inquiry", (body) => {
@@ -52,8 +51,8 @@ test("only an explicit yes counts as consent, and its wording is stored", async 
   await saveInquiry(query, parsed(), "preview");
   await saveInquiry(query, parsed({ textConsent: false }), "preview");
   const calls = query.mock.calls as unknown as [string, unknown[]][];
-  expect(calls[0][1].at(-1)).toBe(TEXT_CONSENT_WORDING);
-  expect(calls[1][1].at(-1)).toBeNull();
+  expect(calls[0][1][11]).toBe(TEXT_CONSENT_WORDING);
+  expect(calls[1][1][11]).toBeNull();
 });
 
 test("marks alerts from previews as tests and keeps the subject on one line", () => {
@@ -129,4 +128,15 @@ test("saves and sends nothing for spam", async () => {
   expect((await post({ ...valid, website: "x" })).status).toBe(200);
   expect(dbQuery).not.toHaveBeenCalled();
   expect(fetch).not.toHaveBeenCalled();
+});
+
+test("a county page inquiry can leave out the phone, and keeps acres and letter code", () => {
+  const inquiry = parsed({ phone: "", acres: " 2.5 ", letterCode: "RO-12" });
+  expect(inquiry).toMatchObject({
+    phone: null,
+    acres: "2.5",
+    letterCode: "RO-12",
+    textConsent: false,
+  });
+  expect(alertEmail(inquiry, "production").text).toContain("Phone: not given");
 });

@@ -770,6 +770,11 @@
   resolved "https://registry.npmjs.org/@floating-ui/utils/-/utils-0.1.6.tgz"
   integrity sha512-OfX7E2oUDYxtBvsuS4e/jSn4Q9Qb6DzgeYtsAdkPZ47znpoNsMgZw0+tVijiv3uGNR6dgNlty6r9rzIzHjtd/A==
 
+"@fontsource/overpass@^6.0.0":
+  version "6.0.0"
+  resolved "https://registry.yarnpkg.com/@fontsource/overpass/-/overpass-6.0.0.tgz#0ed8a2cee4e762bbd221ad10dc3f7277874971ee"
+  integrity sha512-K0CtkuBzXJxYGEmWeZpX19cs7X8LV2fchN+XxpXSqLTvG8ZTG5lA9/c3KQ1uj/rMyeUV4nmHHkMneBFLOyp9YQ==
+
 "@humanwhocodes/config-array@^0.11.11":
   version "0.11.11"
   resolved "https://registry.npmjs.org/@humanwhocodes/config-array/-/config-array-0.11.11.tgz"

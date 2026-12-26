@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import { COUNTY_LINKS } from "@/constants/counties";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/constants/social";
 import { Box, Typography } from "@mui/material";
 import React from "react";
@@ -136,6 +137,25 @@ const Footer = () => {
                 FAQ
               </Typography>
             </Box>
+          </Box>
+        </Box>
+
+        <Box component="nav" aria-label="Where we buy land" sx={{ mb: 4 }}>
+          <Typography variant="h6" sx={{ mb: 2, fontWeight: "bold" }}>
+            Where We Buy Land
+          </Typography>
+          <Box sx={{ display: "flex", flexWrap: "wrap", gap: "8px 24px" }}>
+            {COUNTY_LINKS.map(({ href, label }) => (
+              <Typography
+                key={href}
+                variant="body2"
+                component="a"
+                href={href}
+                sx={{ color: "inherit" }}
+              >
+                {label}
+              </Typography>
+            ))}
           </Box>
         </Box>
 

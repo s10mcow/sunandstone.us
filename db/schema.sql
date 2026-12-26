@@ -18,3 +18,8 @@ create table if not exists inquiries (
   -- null when the email alert has not gone out
   alerted_at timestamptz
 );
+
+-- County pages also ask for acres and the code on a letter, and don't require a phone number.
+alter table inquiries add column if not exists acres text;
+alter table inquiries add column if not exists letter_code text;
+alter table inquiries alter column phone drop not null;

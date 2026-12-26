@@ -4,6 +4,7 @@
   "installCommand": "yarn install --frozen-lockfile",
   "buildCommand": "node scripts/migrate.mjs && yarn build",
   "outputDirectory": "dist",
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/:path*",

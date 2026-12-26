@@ -6,10 +6,12 @@ export type Inquiry = {
   page: string;
   name: string;
   email: string;
-  phone: string;
+  phone: string | null;
   propertyCounty: string | null;
   propertyAddress: string | null;
   message: string | null;
+  acres: string | null;
+  letterCode: string | null;
   textConsent: boolean;
 };
 
@@ -41,10 +43,10 @@ export function parseInquiry(body: unknown): Parsed {
   const name = text("name", 200);
   const email = text("email", 200);
   const phone = text("phone", 50);
-  if (!name || !email || !phone) {
+  if (!name || !email) {
     return {
       kind: "invalid",
-      error: "Please fill in your name, email and phone number.",
+      error: "Please fill in your name and email.",
     };
   }
   if (!EMAIL.test(email)) {
@@ -63,11 +65,14 @@ export function parseInquiry(body: unknown): Parsed {
       page: text("page", 500) || "/",
       name,
       email,
-      phone,
+      phone: phone || null,
       propertyCounty: text("propertyCounty", 200) || null,
       propertyAddress: text("propertyAddress", 500) || null,
       message: text("message", 5000) || null,
-      textConsent: fields.textConsent === true,
+      acres: text("acres", 50) || null,
+      letterCode: text("letterCode", 100) || null,
+      // Consent to texts means nothing without a number to text.
+      textConsent: fields.textConsent === true && phone !== "",
     },
   };
 }
@@ -81,8 +86,9 @@ export async function saveInquiry(
   const { rows } = await query(
     `insert into inquiries (
        submission_id, environment, source, page, name, email, phone,
-       property_county, property_address, message, text_consent, text_consent_wording
-     ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+       property_county, property_address, message, text_consent, text_consent_wording,
+       acres, letter_code
+     ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
      on conflict (submission_id) do nothing
      returning id`,
     [
@@ -98,6 +104,8 @@ export async function saveInquiry(
       inquiry.message,
       inquiry.textConsent,
       inquiry.textConsent ? TEXT_CONSENT_WORDING : null,
+      inquiry.acres,
+      inquiry.letterCode,
     ],
   );
   return rows.length > 0;
@@ -114,10 +122,12 @@ export function alertEmail(inquiry: Inquiry, environment: string) {
     ),
     text: [
       `Name: ${inquiry.name}`,
-      `Phone: ${inquiry.phone}`,
+      `Phone: ${inquiry.phone ?? "not given"}`,
       `Email: ${inquiry.email}`,
       `County: ${inquiry.propertyCounty ?? "not given"}`,
       `Address or APN: ${inquiry.propertyAddress ?? "not given"}`,
+      `Acres: ${inquiry.acres ?? "not given"}`,
+      `Letter code: ${inquiry.letterCode ?? "not given"}`,
       `Texts OK: ${inquiry.textConsent ? "yes" : "no"}`,
       `Came from: ${inquiry.source} on ${inquiry.page}`,
       "",
