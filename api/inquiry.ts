@@ -4,7 +4,7 @@ import {
   parseInquiry,
   saveInquiry,
   type Inquiry,
-} from "./_lib/inquiry";
+} from "./_lib/inquiry.js";
 
 const ALERT_TO = "hello@sanandstone.us";
 const ALERT_FROM = "San and Stone website <website@sanandstone.us>";

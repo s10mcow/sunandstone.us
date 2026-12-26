@@ -1,4 +1,4 @@
-import { TEXT_CONSENT_WORDING } from "../../src/lib/consent";
+import { TEXT_CONSENT_WORDING } from "../../src/lib/consent.js";
 
 export type Inquiry = {
   submissionId: string;
