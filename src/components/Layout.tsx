@@ -46,7 +46,7 @@ const Footer = () => {
               Contact Information
             </Typography>
             <Typography variant="body2" sx={{ mb: 1 }}>
-              📧 hello@sunandstone.us
+              📧 hello@sanandstone.us
             </Typography>
             <Typography variant="body2" sx={{ mb: 1 }}>
               📞 (904) 325-6275

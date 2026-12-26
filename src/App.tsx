@@ -1,16 +1,11 @@
-import { lazy, Suspense } from "react";
-import { LoadingScreen } from "@/components/LoadingScreen";
+import SourceModal from "@/components/SourceModal";
 import HomePage from "@/pages/Landing/Landing";
-
-const QRSourceModal = lazy(() => import("@/components/QRSourceModal"));
-const EmailSourceModal = lazy(() => import("@/components/EmailSourceModal"));
 
 export default function App() {
   return (
-    <Suspense fallback={<LoadingScreen isLoading />}>
-      <QRSourceModal />
-      <EmailSourceModal />
+    <>
+      <SourceModal />
       <HomePage />
-    </Suspense>
+    </>
   );
 }

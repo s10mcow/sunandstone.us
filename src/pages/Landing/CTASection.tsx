@@ -1,4 +1,5 @@
 import ContactModal from "@/components/ContactModal";
+import InquiryForm from "@/components/InquiryForm";
 import { Assessment, Phone } from "@mui/icons-material";
 import {
   Box,
@@ -7,7 +8,6 @@ import {
   CardContent,
   Container,
   Grid,
-  TextField,
   Typography,
 } from "@mui/material";
 import { styled } from "@mui/material/styles";
@@ -59,49 +59,6 @@ const ContactForm = styled(Box)(({ theme }) => ({
 
 function CTASection() {
   const [contactModalOpen, setContactModalOpen] = useState(false);
-  const [loading, setLoading] = useState(false);
-
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-
-    const name = data.get("name")?.toString().trim();
-    const email = data.get("email")?.toString().trim();
-    const phone = data.get("phone")?.toString().trim();
-
-    if (!name || !email || !phone) {
-      alert("Please fill in all required fields (name, email, and phone).");
-      return;
-    }
-
-    setLoading(true);
-    fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      // @ts-ignore
-      body: new URLSearchParams(data).toString(),
-    })
-      .then(() => {
-        // eslint-disable-next-line
-        console.log("Form successfully submitted");
-        window.gtag?.("event", "form_submit", {
-          form_name: "property-inquiry",
-          source: "cta_section",
-        });
-        alert("Thank you! We'll get back to you within 24 hours.");
-      })
-      .catch((error) => {
-        // eslint-disable-next-line
-        console.error("Form submission error:", error);
-        alert(
-          "There was an error submitting your form. Please try again or call us directly.",
-        );
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  };
-
   const leadMagnets = [
     {
       title: "Free Property Evaluation",
@@ -126,6 +83,7 @@ function CTASection() {
       <ContactModal
         isOpen={contactModalOpen}
         handleClose={() => setContactModalOpen(false)}
+        source="contact_popup"
       />
 
       <SectionContainer
@@ -315,140 +273,7 @@ function CTASection() {
                   your real estate needs.
                 </Typography>
 
-                <Box
-                  component="form"
-                  onSubmit={handleSubmit}
-                  name="property-inquiry"
-                  method="POST"
-                >
-                  <input
-                    type="hidden"
-                    name="form-name"
-                    value="property-inquiry"
-                  />
-                  <Grid container spacing={2}>
-                    <Grid item xs={12} sm={6}>
-                      <TextField
-                        fullWidth
-                        label="Name"
-                        name="name"
-                        type="text"
-                        variant="outlined"
-                        required
-                        size="small"
-                        sx={{
-                          "& .MuiInputBase-input": {
-                            fontSize: { xs: "0.9rem", sm: "1rem" },
-                            padding: { xs: "12px 14px", sm: "16px 14px" },
-                          },
-                        }}
-                      />
-                    </Grid>
-                    <Grid item xs={12} sm={6}>
-                      <TextField
-                        fullWidth
-                        label="Email Address"
-                        name="email"
-                        type="email"
-                        variant="outlined"
-                        required
-                        size="small"
-                        sx={{
-                          "& .MuiInputBase-input": {
-                            fontSize: { xs: "0.9rem", sm: "1rem" },
-                            padding: { xs: "12px 14px", sm: "16px 14px" },
-                          },
-                        }}
-                      />
-                    </Grid>
-                    <Grid item xs={12} sm={6}>
-                      <TextField
-                        fullWidth
-                        label="Phone Number"
-                        name="phone"
-                        type="tel"
-                        variant="outlined"
-                        required
-                        size="small"
-                        sx={{
-                          "& .MuiInputBase-input": {
-                            fontSize: { xs: "0.9rem", sm: "1rem" },
-                            padding: { xs: "12px 14px", sm: "16px 14px" },
-                          },
-                        }}
-                      />
-                    </Grid>
-                    <Grid item xs={12} sm={6}>
-                      <TextField
-                        fullWidth
-                        label="Property County"
-                        name="propertyCounty"
-                        type="text"
-                        variant="outlined"
-                        size="small"
-                        sx={{
-                          "& .MuiInputBase-input": {
-                            fontSize: { xs: "0.9rem", sm: "1rem" },
-                            padding: { xs: "12px 14px", sm: "16px 14px" },
-                          },
-                        }}
-                      />
-                    </Grid>
-                    <Grid item xs={12}>
-                      <TextField
-                        fullWidth
-                        label="Property Address or APN"
-                        name="propertyAddress"
-                        type="text"
-                        variant="outlined"
-                        size="small"
-                        sx={{
-                          "& .MuiInputBase-input": {
-                            fontSize: { xs: "0.9rem", sm: "1rem" },
-                            padding: { xs: "12px 14px", sm: "16px 14px" },
-                          },
-                        }}
-                      />
-                    </Grid>
-                    <Grid item xs={12}>
-                      <TextField
-                        fullWidth
-                        label="Notes or letter offer code"
-                        name="message"
-                        type="text"
-                        multiline
-                        rows={3}
-                        variant="outlined"
-                        size="small"
-                        sx={{
-                          "& .MuiInputBase-input": {
-                            fontSize: { xs: "0.9rem", sm: "1rem" },
-                            padding: { xs: "12px 14px", sm: "16px 14px" },
-                          },
-                        }}
-                      />
-                    </Grid>
-                    <Grid item xs={12}>
-                      <Box sx={{ textAlign: "center" }}>
-                        <Button
-                          type="submit"
-                          size="large"
-                          variant="contained"
-                          color="primary"
-                          disabled={loading}
-                          sx={{
-                            minWidth: { xs: "100%", sm: "200px" },
-                            maxWidth: { xs: "280px", sm: "none" },
-                            fontSize: { xs: "0.9rem", sm: "1rem" },
-                            py: { xs: 1, sm: 1.5 },
-                          }}
-                        >
-                          {loading ? "Sending..." : "Send Message"}
-                        </Button>
-                      </Box>
-                    </Grid>
-                  </Grid>
-                </Box>
+                <InquiryForm source="bottom_form" submitLabel="Send Message" />
               </ContactForm>
             </Grid>
           </Grid>
