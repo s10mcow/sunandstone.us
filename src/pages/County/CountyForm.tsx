@@ -14,7 +14,13 @@ export default function CountyForm({ county }: { county: string }) {
 
   if (status === "sent") {
     return (
-      <div className="county-form" role="status">
+      <div
+        className="county-form"
+        role="status"
+        tabIndex={-1}
+        // The page gets shorter once the form is gone, so bring the thank-you back into view.
+        ref={(element) => element?.focus()}
+      >
         <h2>Thank you. We have your details.</h2>
         <p>
           Next, we look up your parcel and check the land. Then we contact you

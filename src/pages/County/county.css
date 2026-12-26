@@ -101,6 +101,9 @@ body {
   overflow: hidden;
   background: #bfe2e8;
   padding: 56px 5vw 72px;
+  /* Keeps the scenery below the headline once the form becomes a short thank-you. */
+  min-height: 800px;
+  box-sizing: border-box;
 }
 .county-scene {
   position: absolute;
