@@ -59,7 +59,11 @@ function HeroSection() {
 
   return (
     <>
-      <ContactModal isOpen={open} handleClose={() => setOpen(false)} />
+      <ContactModal
+        isOpen={open}
+        handleClose={() => setOpen(false)}
+        source="hero_popup"
+      />
       <ImageWrapper component="section" role="banner" aria-label="Hero section">
         <Box
           sx={{
@@ -89,7 +93,7 @@ function HeroSection() {
               textTransform: "uppercase",
             }}
           >
-            San and Stone
+            Sell your land to San and Stone
           </Typography>
 
           <Typography
@@ -112,9 +116,8 @@ function HeroSection() {
               mx: "auto",
             }}
           >
-            A FLORIDA-BASED GLOBAL REAL ESTATE DEVELOPMENT AND CAPITAL
-            INVESTMENT FIRM ENGAGED IN ACQUISITIONS, DEVELOPMENT AND
-            REPOSITIONING OF LAND, RESIDENTIAL, AND COMMERCIAL PROPERTIES.
+            We buy vacant land directly from owners. Tell us about your parcel.
+            If it's a fit, we'll send you a no-obligation offer.
           </Typography>
 
           <Typography
@@ -135,8 +138,8 @@ function HeroSection() {
               wordBreak: "break-word",
             }}
           >
-            ✓ Multi-Family Development ✓ Land Acquisition ✓ Commercial
-            Properties ✓ Investment Opportunities
+            ✓ Sell as-is ✓ No fees or commissions ✓ Closing through a title
+            company
           </Typography>
 
           <Box

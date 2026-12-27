@@ -1,21 +1,24 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
-import viteCompression from "vite-plugin-compression";
 import eslintPlugin from "vite-plugin-eslint";
 import viteImagemin from "vite-plugin-imagemin";
 import svgrPlugin from "vite-plugin-svgr";
 import tsconfigPaths from "vite-tsconfig-paths";
 
-export default defineConfig(() => ({
+export default defineConfig(({ ssrBuild }) => ({
   build: {
     outDir: "dist",
+    copyPublicDir: !ssrBuild,
     rollupOptions: {
-      output: {
-        manualChunks: {
-          vendor: ["react", "react-dom"],
-          mui: ["@mui/material", "@mui/icons-material"],
-        },
-      },
+      ...(!ssrBuild && { input: ["index.html", "county.html"] }),
+      output: ssrBuild
+        ? { entryFileNames: "[name].mjs" }
+        : {
+            manualChunks: {
+              vendor: ["react", "react-dom"],
+              mui: ["@mui/material", "@mui/icons-material"],
+            },
+          },
     },
     chunkSizeWarningLimit: 1000,
     // Enable CSS code splitting for better performance
@@ -49,20 +52,24 @@ export default defineConfig(() => ({
       failOnWarning: false,
       failOnError: false,
     }),
-    viteImagemin({
-      gifsicle: { optimizationLevel: 7 },
-      mozjpeg: { quality: 85 },
-      pngquant: { quality: [0.8, 0.9] },
-      webp: { quality: 85 },
-    }),
-    viteCompression({ algorithm: "gzip" }),
-    viteCompression({ algorithm: "brotliCompress" }),
+    !ssrBuild &&
+      viteImagemin({
+        gifsicle: { optimizationLevel: 7 },
+        mozjpeg: { quality: 85 },
+        pngquant: { quality: [0.8, 0.9] },
+        webp: { quality: 85 },
+      }),
   ],
   server: {
     open: true,
   },
+  ssr: {
+    // Bundle these, because Node can't load their published files directly.
+    noExternal: [/^@mui\//, /^@emotion\//],
+  },
   test: {
     environment: "jsdom",
     globals: true,
+    exclude: ["**/node_modules/**", "**/dist/**"],
   },
 }));

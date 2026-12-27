@@ -29,7 +29,11 @@ function ContactUsSection() {
 
   return (
     <>
-      <ContactModal isOpen={open} handleClose={() => setOpen(false)} />
+      <ContactModal
+        source="contact_section"
+        isOpen={open}
+        handleClose={() => setOpen(false)}
+      />
 
       <SectionContainer
         component="section"
@@ -74,10 +78,10 @@ function ContactUsSection() {
                 sx={{ mt: 3, color: "#777", fontStyle: "normal" }}
               >
                 <Email
-                  href="mailto:hello@sunandstone.us"
+                  href="mailto:hello@sanandstone.us"
                   aria-label="Send email to San and Stone"
                 >
-                  hello@sunandstone.us
+                  hello@sanandstone.us
                 </Email>
                 <PhoneLine
                   href="tel:+19043256275"

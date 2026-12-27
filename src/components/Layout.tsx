@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import { COUNTY_LINKS } from "@/constants/counties";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/constants/social";
 import { Box, Typography } from "@mui/material";
 import React from "react";
@@ -46,7 +47,7 @@ const Footer = () => {
               Contact Information
             </Typography>
             <Typography variant="body2" sx={{ mb: 1 }}>
-              📧 hello@sunandstone.us
+              📧 hello@sanandstone.us
             </Typography>
             <Typography variant="body2" sx={{ mb: 1 }}>
               📞 (904) 325-6275
@@ -139,6 +140,25 @@ const Footer = () => {
           </Box>
         </Box>
 
+        <Box component="nav" aria-label="Where we buy land" sx={{ mb: 4 }}>
+          <Typography variant="h6" sx={{ mb: 2, fontWeight: "bold" }}>
+            Where We Buy Land
+          </Typography>
+          <Box sx={{ display: "flex", flexWrap: "wrap", gap: "8px 24px" }}>
+            {COUNTY_LINKS.map(({ href, label }) => (
+              <Typography
+                key={href}
+                variant="body2"
+                component="a"
+                href={href}
+                sx={{ color: "inherit" }}
+              >
+                {label}
+              </Typography>
+            ))}
+          </Box>
+        </Box>
+
         {/* Bottom Bar */}
         <Box
           sx={{
@@ -155,6 +175,18 @@ const Footer = () => {
             © {new Date().getFullYear()} San and Stone. All rights reserved.
           </Typography>
           <Box sx={{ display: "flex", gap: 2 }}>
+            <Typography
+              variant="body2"
+              component="a"
+              href="/privacy"
+              sx={{
+                color: "rgba(255,255,255,0.7)",
+                textDecoration: "none",
+                "&:hover": { color: "white" },
+              }}
+            >
+              Privacy Policy
+            </Typography>
             <Typography
               variant="body2"
               component="a"

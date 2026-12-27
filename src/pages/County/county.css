@@ -1,0 +1,316 @@
+body {
+  margin: 0;
+}
+.county {
+  font-family: Overpass, "Trebuchet MS", sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #16302a;
+  background: #fff;
+  overflow-wrap: break-word;
+}
+.county a {
+  color: #a8330f;
+}
+.county a:hover {
+  color: #7d240a;
+}
+.county :is(a, input, button, summary):focus-visible {
+  outline: 3px solid #e8502a;
+  outline-offset: 2px;
+}
+.county h1,
+.county h2,
+.county h3 {
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.county h1 {
+  font-size: clamp(38px, 5vw, 60px);
+  line-height: 1.05;
+}
+.county h2 {
+  font-size: clamp(28px, 4vw, 36px);
+}
+.county h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+.county p {
+  margin: 0;
+}
+.county section {
+  padding: 72px 5vw;
+  scroll-margin-top: 16px;
+}
+.county-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.county-split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 64px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.county-grid {
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 36px 56px;
+}
+.county .county-note {
+  margin-top: 28px;
+  font-size: 15px;
+  color: #40564f;
+}
+
+.county-header {
+  padding: 12px 5vw;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  align-items: center;
+  justify-content: space-between;
+}
+.county-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.county .county-header a {
+  color: #16302a;
+  padding: 10px 0;
+}
+.county .county-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.county .county-hero {
+  position: relative;
+  overflow: hidden;
+  background: #bfe2e8;
+  padding: 56px 5vw 72px;
+  /* Keeps the scenery below the headline once the form becomes a short thank-you. */
+  min-height: 800px;
+  box-sizing: border-box;
+}
+.county-scene {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 400px;
+}
+.county-hero .county-wrap {
+  position: relative;
+}
+.county-intro {
+  flex: 1 1 420px;
+  min-width: 0;
+  max-width: 600px;
+}
+.county-intro p {
+  margin-top: 20px;
+  font-size: 20px;
+  max-width: 32em;
+}
+
+.county-form {
+  flex: 0 1 460px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 28px;
+  border-radius: 6px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.county-form h2 {
+  font-size: 26px;
+}
+.county-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+}
+.county-form input:not([type="checkbox"]) {
+  font: inherit;
+  font-weight: 400;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid #5b6f69;
+  border-radius: 4px;
+}
+.county-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.county-form-row label {
+  flex: 1 1 150px;
+  min-width: 0;
+}
+.county-form .county-consent {
+  flex-direction: row;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 400;
+}
+.county-consent input {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  margin: 0;
+}
+.county-form .county-trap {
+  position: absolute;
+  left: -10000px;
+}
+.county-form button {
+  font: inherit;
+  min-height: 52px;
+  border: 0;
+  border-radius: 4px;
+  background: #b83a14;
+  color: #fff;
+  font-weight: 800;
+  font-size: 19px;
+  cursor: pointer;
+}
+.county-form button:hover {
+  background: #962d0d;
+}
+.county-form button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+.county .county-error {
+  color: #9b1c1c;
+  font-weight: 600;
+}
+
+.county-dark {
+  background: #173f35;
+  color: #fff;
+}
+.county-dark p a {
+  color: #fff;
+}
+.county-tint {
+  background: #eef3dc;
+}
+
+.county-sales-text {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+.county-sales-text h2 {
+  margin-bottom: 20px;
+}
+.county-bars {
+  flex: 1 1 460px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 18px;
+}
+.county-bars li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.county-bars li > div {
+  flex: 1 0 100%;
+  height: 26px;
+  margin-top: 4px;
+  background: #e4ecd0;
+}
+.county-bars li > div > div {
+  height: 100%;
+  background: #5b7a2b;
+}
+.county-bars .most {
+  background: #b83a14;
+}
+
+.county-questions {
+  max-width: 860px;
+}
+.county-questions h2 {
+  margin-bottom: 24px;
+}
+.county details {
+  border-top: 1px solid #6f938a;
+  padding: 16px 0;
+}
+.county details:last-of-type {
+  border-bottom: 1px solid #6f938a;
+}
+.county summary {
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.county details p {
+  margin-top: 8px;
+}
+.county .county-dark .county-button,
+.county .county-button {
+  display: inline-block;
+  margin-top: 36px;
+  padding: 14px 26px;
+  border-radius: 4px;
+  background: #fff;
+  color: #173f35;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.county-footer {
+  padding: 40px 5vw;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 64px;
+  justify-content: space-between;
+}
+.county-footer nav {
+  display: grid;
+  gap: 4px;
+}
+.county-footer nav a {
+  padding: 4px 0;
+}
+
+.county .county-policy {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.county-policy h2 {
+  font-size: 26px;
+  margin-top: 36px;
+}
+.county-policy p {
+  margin-top: 12px;
+}
+.county-form .county-privacy {
+  font-size: 15px;
+}

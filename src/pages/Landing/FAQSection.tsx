@@ -108,7 +108,7 @@ function FAQSection() {
       id: "panel9",
       question: "How do I get started selling my land?",
       answer:
-        "Simply contact us through our website form, email us at hello@sunandstone.us, or call us at (904) 325-6275. We'll ask some basic questions about your property and can often provide an initial assessment within 24 hours.",
+        "Simply contact us through our website form, email us at hello@sanandstone.us, or call us at (904) 325-6275. We'll ask some basic questions about your property and can often provide an initial assessment within 24 hours.",
     },
     {
       id: "panel10",
@@ -239,7 +239,7 @@ function FAQSection() {
                   variant="body1"
                   sx={{ fontSize: { xs: "0.85rem", sm: "1rem" } }}
                 >
-                  📧 <strong>Email:</strong> hello@sunandstone.us
+                  📧 <strong>Email:</strong> hello@sanandstone.us
                 </Typography>
                 <Typography
                   variant="body1"

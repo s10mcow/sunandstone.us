@@ -90,18 +90,6 @@ function TestimonialsSection() {
                 color="primary.main"
                 sx={{ fontWeight: "bold" }}
               >
-                100+
-              </Typography>
-              <Typography variant="body1" color="text.secondary">
-                Properties Bought & Sold
-              </Typography>
-            </Grid>
-            <Grid item xs={6} sm={3}>
-              <Typography
-                variant="h3"
-                color="primary.main"
-                sx={{ fontWeight: "bold" }}
-              >
                 8+
               </Typography>
               <Typography variant="body1" color="text.secondary">
@@ -118,18 +106,6 @@ function TestimonialsSection() {
               </Typography>
               <Typography variant="body1" color="text.secondary">
                 Day Average Closing
-              </Typography>
-            </Grid>
-            <Grid item xs={6} sm={3}>
-              <Typography
-                variant="h3"
-                color="primary.main"
-                sx={{ fontWeight: "bold" }}
-              >
-                100%
-              </Typography>
-              <Typography variant="body1" color="text.secondary">
-                Satisfied Sellers
               </Typography>
             </Grid>
           </Grid>

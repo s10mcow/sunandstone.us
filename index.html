@@ -29,7 +29,7 @@
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <link rel="canonical" href="https://sunandstone.us/" />
+    <link rel="canonical" href="https://sanandstone.us/" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     
     <!-- Open Graph / Facebook -->
@@ -37,9 +37,9 @@
     <meta property="og:url" content="https://sanandstone.us/" />
     <meta property="og:title" content="San and Stone LLC - Simple, Easy Way to Sell Your Land" />
     <meta property="og:description" content="Get a fair, no-obligation offer for your vacant land anywhere in the USA. Professional service with trusted title company closing. No fees or commissions." />
-    <meta property="og:image" content="https://sanandstone.us/dist/assets/landing-bg-041582ea.jpg" />
-    <meta property="og:image:width" content="1920" />
-    <meta property="og:image:height" content="1080" />
+    <meta property="og:image" content="https://sanandstone.us/social-preview.jpg" />
+    <meta property="og:image:width" content="1999" />
+    <meta property="og:image:height" content="1147" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:alt" content="San and Stone LLC - Professional land buyers offering fair, no-obligation offers" />
     <meta property="og:site_name" content="San and Stone LLC" />
@@ -50,7 +50,7 @@
     <meta property="twitter:url" content="https://sanandstone.us/" />
     <meta property="twitter:title" content="San and Stone LLC - Simple, Easy Way to Sell Your Land" />
     <meta property="twitter:description" content="Get a fair, no-obligation offer for your vacant land anywhere in the USA. Professional service with trusted title company closing. No fees or commissions." />
-    <meta property="twitter:image" content="https://sanandstone.us/dist/assets/landing-bg-041582ea.jpg" />
+    <meta property="twitter:image" content="https://sanandstone.us/social-preview.jpg" />
     <meta property="twitter:image:alt" content="San and Stone LLC - Professional land buyers offering fair, no-obligation offers" />
     <meta property="twitter:site" content="@sanandstone" />
     <meta property="twitter:creator" content="@sanandstone" />
@@ -176,52 +176,7 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
-    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
-        <input type="text" name="name" />
-        <input type="email" name="email" />
-        <input type="text" name="phone" />
-        <input type="text" name="message"></input>
-        <input type="submit" />
-    </form>
-    <form name="property-inquiry" netlify netlify-honeypot="bot-field" hidden>
-        <input type="text" name="name" />
-        <input type="email" name="email" />
-        <input type="text" name="phone" />
-        <input type="text" name="propertyCounty" />
-        <input type="text" name="propertyAddress" />
-        <input type="text" name="propertyType" />
-        <input type="text" name="message" />
-        <input type="submit" />
-    </form>
-    <!-- Performance optimization script -->
-    <script>
-      // Preload critical resources as soon as possible
-      (function() {
-        // Create link elements for critical resources
-        const criticalResources = [
-          { href: '/src/assets/images/landing-bg.webp', as: 'image', type: 'image/webp' },
-          { href: '/src/assets/images/landing-bg.jpg', as: 'image', type: 'image/jpeg' }
-        ];
-        
-        criticalResources.forEach(function(resource) {
-          const link = document.createElement('link');
-          link.rel = 'preload';
-          link.as = resource.as;
-          link.href = resource.href;
-          if (resource.type) link.type = resource.type;
-          if (resource.as === 'image') link.fetchPriority = 'high';
-          document.head.appendChild(link);
-        });
-        
-        // Optimize font loading
-        if ('fonts' in document) {
-          document.fonts.ready.then(function() {
-            document.documentElement.classList.add('fonts-loaded');
-          });
-        }
-      })();
-    </script>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

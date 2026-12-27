@@ -84,7 +84,7 @@ function BenefitsSection() {
     {
       title: "Reliable & Trustworthy",
       description:
-        "We always close when we make an offer. Our process is transparent and designed for your peace of mind.",
+        "Our process is transparent and designed for your peace of mind.",
       icon: <Speed />,
     },
   ];
