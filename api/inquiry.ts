@@ -7,7 +7,8 @@ import {
 } from "./_lib/inquiry.js";
 
 const ALERT_TO = "hello@sanandstone.us";
-const ALERT_FROM = "San and Stone website <website@sanandstone.us>";
+// Only our own inbox sees this address. muchio.xyz is already verified in Resend, whose plan has no room for another domain.
+const ALERT_FROM = "San and Stone website <website@muchio.xyz>";
 
 let pool: Pool | undefined;
 const query = (text: string, values: unknown[]) => {
