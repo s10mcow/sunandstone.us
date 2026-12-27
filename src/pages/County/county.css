@@ -299,3 +299,18 @@ body {
 .county-footer nav a {
   padding: 4px 0;
 }
+
+.county .county-policy {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.county-policy h2 {
+  font-size: 26px;
+  margin-top: 36px;
+}
+.county-policy p {
+  margin-top: 12px;
+}
+.county-form .county-privacy {
+  font-size: 15px;
+}

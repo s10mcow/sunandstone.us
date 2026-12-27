@@ -178,6 +178,18 @@ const Footer = () => {
             <Typography
               variant="body2"
               component="a"
+              href="/privacy"
+              sx={{
+                color: "rgba(255,255,255,0.7)",
+                textDecoration: "none",
+                "&:hover": { color: "white" },
+              }}
+            >
+              Privacy Policy
+            </Typography>
+            <Typography
+              variant="body2"
+              component="a"
               href="tel:+19043256275"
               sx={{
                 color: "rgba(255,255,255,0.7)",

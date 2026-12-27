@@ -81,6 +81,10 @@ export default function CountyForm({ county }: { county: string }) {
         />
         {TEXT_CONSENT_WORDING}
       </label>
+      <p className="county-privacy">
+        See how we use your details in our <a href="/privacy">privacy policy</a>
+        .
+      </p>
       {/* Hidden from people. Bots that fill in every field are ignored. */}
       <label className="county-trap" aria-hidden="true">
         Leave this empty

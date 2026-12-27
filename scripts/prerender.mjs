@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 
 const SITE = "https://sanandstone.us";
-const { render, countyPages } = await import(
+const { render, subPages } = await import(
   pathToFileURL(resolve("dist-ssr/entry-server.mjs")).href
 );
 
@@ -22,7 +22,7 @@ const countyFile = resolve("dist/county.html");
 const countyTemplate = await readFile(countyFile, "utf8");
 const urls = [`${SITE}/`];
 
-for (const page of countyPages()) {
+for (const page of subPages()) {
   const url = `${SITE}/${page.path}`;
   const title = escape(page.title);
   const description = escape(page.description);
@@ -42,7 +42,7 @@ for (const page of countyPages()) {
   urls.push(url);
 }
 
-// The sitemap lists what was built, so a new county page can't be left out.
+// The sitemap lists what was built, so a new page can't be left out.
 const lastmod = new Date().toISOString().slice(0, 10);
 await writeFile(
   resolve("dist/sitemap.xml"),

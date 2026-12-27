@@ -196,6 +196,8 @@ export default function CountyPage({ county }: { county: County }) {
           Email: <a href="mailto:hello@sanandstone.us">hello@sanandstone.us</a>
           <br />
           Phone: <a href="tel:+19043256275">904-325-6275</a>
+          <br />
+          <a href="/privacy">Privacy policy</a>
         </p>
         <nav aria-label="Other counties">
           <strong>Other counties</strong>

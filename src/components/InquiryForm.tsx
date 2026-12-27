@@ -8,6 +8,7 @@ import {
   FormControlLabel,
   Grid,
   TextField,
+  Typography,
 } from "@mui/material";
 
 type InquiryFormProps = {
@@ -110,6 +111,10 @@ export default function InquiryForm({
               "& .MuiFormControlLabel-label": { fontSize: "0.875rem", pt: 1 },
             }}
           />
+          <Typography variant="body2" sx={{ mt: 1 }}>
+            See how we use your details in our{" "}
+            <a href="/privacy">privacy policy</a>.
+          </Typography>
         </Grid>
       </Grid>
 
